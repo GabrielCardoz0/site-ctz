@@ -5,6 +5,8 @@ import { homeImages, servicesList2, portfólio } from "@/utils/infos";
 import { projetosDestaque } from "@/utils/projetos";
 import HeroCarousel from "@/components/heroCarousel";
 import ProjetoCard from "@/components/projetoCard";
+import ObraCard from "@/components/obraCard";
+import { fotosObras } from "@/utils/fotos";
 import { CtaBand, SectionHeading } from "@/components/ui";
 import CTZLOCAL from "../../public/CTZLOCAL.png";
 
@@ -34,6 +36,12 @@ const diferenciais = [
   "Atendimento rigoroso às normas vigentes",
   "Gestão de relacionamento pré e pós-venda",
 ];
+
+// Uma obra por segmento na Home, priorizando as que já têm foto
+const obrasHome = portfólio.map((c) => {
+  const o = c.clients.find((x) => fotosObras[x.name]) ?? c.clients[0];
+  return { ...o, segmento: c.category, segmentoId: c.id };
+});
 
 const clientes = Array.from(new Set(portfólio.flatMap((c) => c.clients.map((x) => x.client)))).sort((a, b) => a.localeCompare(b, "pt-BR"));
 
@@ -117,6 +125,18 @@ export default function Home() {
       )}
 
       <section className="py-16 md:py-20">
+        <div className="container-x">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <SectionHeading eyebrow="Portfólio" title="Obras realizadas" subtitle="Alguns dos empreendimentos em que a CTZ executou as instalações elétricas." />
+            <Link href="/portfolio" className="btn-primary shrink-0">Ver todas as obras</Link>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {obrasHome.map((o) => <ObraCard key={o.name} obra={o} segmento={o.segmentoId} segmentoNome={o.segmento} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-brand-50 py-16 md:py-20">
         <div className="container-x">
           <SectionHeading center eyebrow="Quem confia na CTZ" title="Clientes e parceiros" />
           <ul className="mt-10 flex flex-wrap justify-center gap-3">

@@ -5,6 +5,8 @@ import { portfólio } from "@/utils/infos";
 import { projetosDestaque } from "@/utils/projetos";
 import ProjetoCard from "@/components/projetoCard";
 import { CtaBand, PageHeader, SectionHeading } from "@/components/ui";
+import { FotoObra } from "@/components/obraCard";
+import { fotosObras } from "@/utils/fotos";
 
 export const metadata: Metadata = { title: "Portfólio", description: "Obras e projetos realizados pela CTZ em edifícios, indústrias, hospitais, shoppings e mais." };
 
@@ -29,11 +31,16 @@ export default function Portfolio() {
           <SectionHeading eyebrow="Por segmento" title="Explore nossas obras" />
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {portfólio.map((c) => (
-              <Link key={c.id} href={`/portfolio/${c.id}`} className="group rounded-lg border border-gray-200 border-l-4 border-l-accent bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg">
-                <h3 className="text-xl font-bold text-brand">{c.category}</h3>
-                <p className="mt-1 text-sm text-gray-500">{c.clients.length} obras</p>
-                <p className="mt-4 text-sm text-gray-600">{c.clients.slice(0, 3).map((x) => x.name).join(" · ")}…</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand group-hover:text-accent-dark">Ver obras <FaArrowRight size={12} /></span>
+              <Link key={c.id} href={`/portfolio/${c.id}`} className="group overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <FotoObra nome={(c.clients.find((x) => fotosObras[x.name]) ?? c.clients[0]).name} segmento={c.id} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/20 to-transparent" />
+                  <div className="absolute bottom-4 left-5 right-5 text-white">
+                    <h3 className="text-xl font-bold">{c.category}</h3>
+                    <p className="text-sm text-white/80">{c.clients.length} obras</p>
+                  </div>
+                </div>
+                <span className="flex items-center gap-2 px-5 py-4 text-sm font-bold text-brand group-hover:text-accent-dark">Ver obras <FaArrowRight size={12} /></span>
               </Link>
             ))}
           </div>
