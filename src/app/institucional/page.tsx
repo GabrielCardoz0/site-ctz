@@ -44,7 +44,7 @@ export default function Institucional() {
 
         <div className="font-semibold">
           <h1 className="text-lg text-[#002D72] leading-relaxed mb-4 text-justify">
-            Desde 1993 quando da sua fundação, a CTZ se consolidou como uma empresa de alto padrão de qualidade e seriedade na execução de Instalações Elétricas, Hidráulicas, Prevenção e Combate a Incêndio, Montagens Eletromecânicas, Montagem de Quadros, Painéis de Baixa Tensão, Consultorias e Contratos de Manutenção.
+            Desde 1993 quando da sua fundação, a CTZ se consolidou como uma empresa de alto padrão de qualidade e seriedade na execução de Instalações Elétricas, Prevenção e Combate a Incêndio, Montagens Eletromecânicas, Montagem de Quadros, Painéis de Baixa Tensão, Consultorias e Contratos de Manutenção.
           </h1>
           <h2 className="text-gray-600 text-sm leading-relaxed text-justify">
             O nosso objetivo é a satisfação total de nossos clientes, e isso se dá pela prática das melhores técnicas de gestão de pessoas e processos do mercado, seja preparando e mantendo as equipes motivadas para a execução de projetos com excelência, seja na Gestão da Cadeia de Suprimentos e Serviços estabelecendo parcerias que garantam o comprometimento com os resultados da CTZ e seus Clientes. Utilizamos os conhecimentos e as técnicas de Gerenciamento de Projetos para a busca constante dos melhores resultados e cumprimento de nossos prazos. Somos uma das primeiras empresas de Engenharia a receber certificação ISO, pela Fundação Vanzolini.

@@ -15,18 +15,18 @@ export const homeImages = [
   {
     img: firstImage,
     firstTitle: "ESPECIALIZADA EM",
-    title: "Cabines primárias e serviços de manutenção",
-    description: "A CTZ é especializada em cabines primárias e serviços de manutenção.",
+    title: "Cabine primária e serviços de manutenção",
+    description: "A CTZ é especializada em cabine primária e serviços de manutenção.",
   },
   { img: secondImage,
     firstTitle: "-- CTZ --",
-    title: "Seu negócio não pode parar por falta de energia",
+    title: "Seu negócio não pode parar por falta de energia elétrica",
     description: "A CTZ trabalha 24 horas, 7 dias por semana, 365 dias por ano.",
   },
   {
     img: fourthImage,
     firstTitle: "Prazo, qualidade, tecnologia e serviços que",
-    title: "Garantem a segurança das instalações em sua empresa",
+    title: "Garanta a segurança das instalações em sua empresa",
     description: "A CTZ trabalha garantindo a segurança e o funcionamento adequado das instalações elétricas da sua empresa.",
   },
 ]
@@ -77,12 +77,12 @@ export const servicesList2 = [
   {
     id: 2,
     "titulo": "Instalação de cabine primária",
-    "descricao": "Seu negócio não pode parar por falta de energia!",
+    "descricao": "Seu negócio não pode parar por falta de energia elétrica!",
     icon: <LiaIndustrySolid size={45} />,
     img: secondImage,
-    subtitle: "A CTZ é Especializada em Cabines Primárias e Serviços de Manutenção Escopo dos Serviços",
+    subtitle: "A CTZ é Especializada em Cabine Primária e Serviços de Manutenção Escopo dos Serviços",
     steps: [
-      "Manutenção preventiva e corretiva em cabines primárias",
+      "Manutenção preventiva e corretiva em cabine primária",
       "Laudos de SPDA",
       "Gestão de energia via internet",
       "Análise termográfica em quadros elétricos e cabines",

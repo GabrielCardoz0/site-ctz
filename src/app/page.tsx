@@ -59,7 +59,7 @@ export default function Home() {
           <h1 className="text-2xl text-[#002D72] font-bold text-center md:text-start">Áreas de atuação</h1>
 
           <div className="flex justify-between items-center gap-8 mt-8 flex-col md:flex-row">
-            <p className="max-w-[75%] text-gray-700 font-medium text-center md:text-start">A CTZ, atuando desde 1993 no mercado, adquiriu e consolidou ao longo do tempo uma vasta experiência executando Projetos, Obras de Engenharia Elétrica e Hidráulica, Serviços de Manutenção e Retrofit de Cabines, nos mais variados ramos de atividades de nossos clientes.</p>
+            <p className="max-w-[75%] text-gray-700 font-medium text-center md:text-start">A CTZ, atuando desde 1993 no mercado, adquiriu e consolidou ao longo do tempo uma vasta experiência executando Projetos, Obras de Engenharia Elétrica, Serviços de Manutenção e Retrofit de Cabines, nos mais variados ramos de atividades de nossos clientes.</p>
 
             <button className="py-4 px-12 rounded text-white bg-blue-500 font-bold text-nowrap hover:opacity-90">Ver todas</button>
           </div>
@@ -159,7 +159,7 @@ export default function Home() {
           </div>
 
           <div>
-            Desde 1993 quando da sua fundação, a CTZ se consolidou como uma empresa de alto padrão de qualidade e seriedade na execução de Instalações Elétricas, Hidráulicas, Prevenção e Combate a Incêndio, Montagens Eletromecânicas, Montagem de Quadros, Painéis de Baixa, Tensão, Consultorias e Contratos de Manutenção.
+            Desde 1993 quando da sua fundação, a CTZ se consolidou como uma empresa de alto padrão de qualidade e seriedade na execução de Instalações Elétricas, Prevenção e Combate a Incêndio, Montagens Eletromecânicas, Montagem de Quadros, Painéis de Baixa, Tensão, Consultorias e Contratos de Manutenção.
           </div>
         </div>
 
