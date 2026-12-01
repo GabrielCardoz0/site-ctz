@@ -1,93 +1,47 @@
-"use client";
-
-import { redirectToWhatsapp } from "@/utils";
-import { portfólio } from "@/utils/infos"
-import React, { useMemo } from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { FaMapMarkerAlt } from "react-icons/fa";
+import { portfólio } from "@/utils/infos";
+import { CtaBand, PageHeader } from "@/components/ui";
 
-interface Params {
-  id: string;
+type Props = { params: Promise<{ id: string }> };
+
+export function generateStaticParams() {
+  return portfólio.map((p) => ({ id: p.id }));
 }
 
-interface Item {
-  id: string;
-  category: string;
-  clients: {
-      name: string;
-      local: string;
-      client: string;
-      construct_area?: string;
-      execution_time?: string;
-  }[];
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const c = portfólio.find((p) => p.id === id);
+  return c ? { title: `Portfólio – ${c.category}` } : {};
 }
 
-export default function Portfolio({ params }: { params: Promise<Params> }) {
-
-  const unwrappedParams = React.use(params);
-
-
-  const item = useMemo(() => {
-    return portfólio.find((item) => item.id === unwrappedParams.id);
-  }, [unwrappedParams.id])
+export default async function PortfolioCategoria({ params }: Props) {
+  const { id } = await params;
+  const categoria = portfólio.find((p) => p.id === id);
+  if (!categoria) notFound();
 
   return (
-    <div className="w-full max-w-[1200px] mx-auto">
+    <>
+      <PageHeader title={categoria.category} subtitle={`${categoria.clients.length} obras realizadas neste segmento.`} crumbs={[{ label: "Portfólio", href: "/portfolio" }, { label: categoria.category }]} />
 
-      <div className="w-full max-w-[1200px] px-8 lg:px-0">
-        <h1 className="text-center text-3xl font-bold mt-8 text-[#002D72]">{item.category}</h1>
-      </div>
-
-      <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-8 mt-12">
-        {
-          item.clients.map((item, index) => (<Item key={index} item={item }/>))
-        }
-      </div>
-
-
-      <div className="w-full py-12">
-        <div className="max-w-[1200px] bg-[#002D72] min-h-[250px] py-8 px-16 flex justify-around items-center flex-col gap-8 lg:flex-row">
-          <div>
-            <h1 className="text-2xl font-bold text-white text-center">Solicitar orçamento</h1>
-            <p className="text-gray-200 text-center">Solicite um orçamento dos serviços que oferecemos</p>
-          </div>
-          <div onClick={() => redirectToWhatsapp()} className="py-4 px-12 rounded text-white bg-blue-500 font-bold text-nowrap scale-125 hover:opacity-90 cursor-pointer">Entrar em contato</div>
+      <section className="py-14">
+        <div className="container-x grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {categoria.clients.map((o) => (
+            <article key={o.name} className="rounded-lg border border-gray-200 border-t-4 border-t-accent bg-white p-6 shadow-sm">
+              <h2 className="text-lg font-bold leading-snug text-brand">{o.name}</h2>
+              <p className="mt-1 flex items-center gap-2 text-sm text-gray-500"><FaMapMarkerAlt /> {o.local}</p>
+              <dl className="mt-4 space-y-2 border-t border-gray-100 pt-4 text-sm">
+                <div><dt className="text-xs font-bold uppercase tracking-wider text-gray-400">Contratante</dt><dd className="font-semibold text-ink">{o.client}</dd></div>
+                {o.construct_area && <div><dt className="text-xs font-bold uppercase tracking-wider text-gray-400">Área construída</dt><dd className="text-ink">{o.construct_area}</dd></div>}
+                {o.execution_time && <div><dt className="text-xs font-bold uppercase tracking-wider text-gray-400">Prazo de execução</dt><dd className="text-ink">{o.execution_time}</dd></div>}
+              </dl>
+            </article>
+          ))}
         </div>
-      </div>
+      </section>
 
-    </div>
-  )
-};
-
-
-
-function Item({ item }: { item: Item['clients'][number] }) {
-  return (
-    <div className="flex md:gap-12 gap-4 max-w-[300px] w-full mx-auto items-center p-4 md:flex-row flex-col border-b-[#002D72] border-b-2">
-      {/* <div className="max-w-[500px]">
-        <Image src={item.img} alt={item.titulo} className="h-48 object-cover w-[300px]" />
-      </div> */}
-
-      <div className="flex flex-col items-center md:items-start">
-
-        <h1 className="text-[#002D72] leading-relaxed font-semibold text-lg">
-          {item.name}
-        </h1>
-
-        <p className="text-gray-600 text-sm leading-relaxed flex items-center">
-          <FaMapMarkerAlt className="mr-2" />
-          {item.local}
-        </p>
-        <p className="text-gray-600 text-sm leading-relaxed"><span className="font-semibold">Cliente: </span>{item.client}</p>
-        {
-        item.construct_area &&
-        <p className="text-gray-600 text-sm leading-relaxed"><span className="font-semibold">Área construída: </span>{item.construct_area}</p>
-        }
-        {
-        item.execution_time &&
-        <p className="text-gray-600 text-sm leading-relaxed"><span className="font-semibold">Prazo de execução: </span>{item.execution_time}</p>
-        }
-
-      </div>
-    </div>
-  )
+      <CtaBand />
+    </>
+  );
 }

@@ -1,307 +1,134 @@
-"use client";
-
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import { useState } from "react";
-import { areasAtuacao, homeImages, servicesList2 } from "@/utils/infos";
-import HomeImage from "@/components/homeimg";
-import ServiceButton from "@/components/serviceButton";
-import { FaCheckCircle, FaBriefcase, FaAward, FaClipboardCheck, FaLeaf, FaGlobeAmericas, FaPuzzlePiece } from "react-icons/fa";
-import CTZLOCAL from '../../public/CTZLOCAL.png';
 import Image from "next/image";
 import Link from "next/link";
+import { FaArrowRight, FaCheckCircle, FaUniversity, FaBuilding, FaSchool, FaWarehouse, FaHospital, FaIndustry, FaHome, FaShoppingCart, FaTheaterMasks } from "react-icons/fa";
+import { homeImages, servicesList2, portfólio } from "@/utils/infos";
+import { projetosDestaque } from "@/utils/projetos";
+import HeroCarousel from "@/components/heroCarousel";
+import ProjetoCard from "@/components/projetoCard";
+import { CtaBand, SectionHeading } from "@/components/ui";
+import CTZLOCAL from "../../public/CTZLOCAL.png";
 
+const stats = [
+  { value: "1993", label: "Fundação" },
+  { value: "80+", label: "Clientes atendidos" },
+  { value: "200+", label: "Projetos entregues" },
+  { value: "ISO", label: "Certificada (Fund. Vanzolini)" },
+];
+
+const setores = [
+  { nome: "Agências Bancárias", icon: FaUniversity, id: "comerciais" },
+  { nome: "Edifícios Comerciais", icon: FaBuilding, id: "comerciais" },
+  { nome: "Escolas e Ensino", icon: FaSchool, id: "escolas" },
+  { nome: "Galpões e Indústrias", icon: FaIndustry, id: "industriais" },
+  { nome: "Hospitais e Clínicas", icon: FaHospital, id: "hospitais" },
+  { nome: "Residenciais", icon: FaHome, id: "residenciais" },
+  { nome: "Shoppings e Varejo", icon: FaShoppingCart, id: "shoppings" },
+  { nome: "Teatros e Espetáculos", icon: FaTheaterMasks, id: "comerciais" },
+  { nome: "Armazéns e Logística", icon: FaWarehouse, id: "industriais" },
+];
+
+const diferenciais = [
+  "Equipe técnica altamente qualificada e treinada",
+  "Relacionamento direto com a Diretoria",
+  "Projetos customizados para cada operação",
+  "Atendimento rigoroso às normas vigentes",
+  "Gestão de relacionamento pré e pós-venda",
+];
+
+const clientes = Array.from(new Set(portfólio.flatMap((c) => c.clients.map((x) => x.client)))).sort((a, b) => a.localeCompare(b, "pt-BR"));
 
 export default function Home() {
-
-  const [activeIndex, setActiveIndex] = useState(0);
-  
-  const settings: any = {
-    dots: true,
-    infinite: true,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    arrows: false,
-    autoplay: true,
-    speed: 1000,
-    autoplaySpeed: 6000,
-    cssEase: "linear",
-    pauseOnHover: false,
-    fade: true,
-    beforeChange: (current, next) => setActiveIndex(next),
-  };
-  
   return (
-    <div>
-      <Slider {...settings}>
-        {
-          homeImages.map((item, index) => <HomeImage key={index} item={item} index={index} activeIndex={activeIndex} />)
-        }
-      </Slider>
+    <>
+      <HeroCarousel slides={homeImages} />
 
-      <div className="w-full px-4 py-8 bg-[#002D72]">
-        <div className="mx-auto w-full max-w-[1200px] py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {
-            servicesList2.map((item, index) => {
-              return (
-                <div key={index} className="mx-auto w-full">
-                  <ServiceButton key={index} title={item.titulo} description={item.descricao} icon={item.icon} id={item.id} />
-                </div>
-              )
-            })
-          }
+      <section className="relative z-10 -mt-px bg-brand-dark">
+        <div className="container-x grid grid-cols-2 gap-y-6 py-8 md:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="text-center md:border-r md:border-white/10 md:last:border-0">
+              <p className="text-3xl font-extrabold text-accent md:text-4xl">{s.value}</p>
+              <p className="mt-1 text-xs uppercase tracking-wider text-white/70">{s.label}</p>
+            </div>
+          ))}
         </div>
-      </div>
+      </section>
 
-      <div className="w-full bg-white py-12 px-8">
-        <div className="w-full h-full max-w-[1200px] mx-auto">
-          <h1 className="text-2xl text-[#002D72] font-bold text-center md:text-start">Áreas de atuação</h1>
-
-          <div className="flex justify-between items-center gap-8 mt-8 flex-col md:flex-row">
-            <p className="max-w-[75%] text-gray-700 font-medium text-center md:text-start">A CTZ, atuando desde 1993 no mercado, adquiriu e consolidou ao longo do tempo uma vasta experiência executando Projetos, Obras de Engenharia Elétrica, Serviços de Manutenção e Retrofit de Cabines, nos mais variados ramos de atividades de nossos clientes.</p>
-
-            <button className="py-4 px-12 rounded text-white bg-blue-500 font-bold text-nowrap hover:opacity-90">Ver todas</button>
-          </div>
-
-          <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
-            {
-              areasAtuacao.map((item, index) => {
-                return (
-                  <Link
-                    href={`/portfolio/${item.redirect}`}
-                    key={index}
-                    className="mx-auto w-full flex gap-4 items-center p-4 bg-gray-100 rounded transition-transform duration-300 hover:translate-y-[-10px] cursor-pointer hover:opacity-95"
-                  >
-
-                    <div className="w-32 h-32 bg-gray-200 rounded-full aspect-square">
-                      <Image src={item.img} alt={item.nome} className="w-32 h-32 object-cover rounded-full" width={100} height={100}/>
-                    </div>
-
-                    <p className="md:text-2xl text-xl font-extrabold text-gray-700">{item.categoria}</p>
-                  </Link>
-                )
-              })
-            }
+      <section className="bg-brand-50 py-16 md:py-20">
+        <div className="container-x">
+          <SectionHeading eyebrow="O que fazemos" title="Soluções completas em engenharia elétrica" subtitle="Do projeto à manutenção, cuidamos de toda a infraestrutura elétrica e de dados da sua operação." />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {servicesList2.map((s) => (
+              <Link key={s.id} href={`/servicos/${s.id}`} className="group flex flex-col rounded-lg border border-gray-200 border-t-4 border-t-accent bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg">
+                <span className="text-brand">{s.icon}</span>
+                <h3 className="mt-4 text-lg font-bold text-brand">{s.titulo}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">{s.descricao}</p>
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand group-hover:text-accent-dark">Saiba mais <FaArrowRight size={12} /></span>
+              </Link>
+            ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="w-full bg-white py-12 px-8">
-        <div className="w-full h-full max-w-[1200px] mx-auto flex lg:flex-row flex-col gap-8">
-          <div className="w-full">
-            <h1 className="text-2xl text-[#002D72] font-bold text-center lg:text-start">Diferenciais de trabalhar com a CTZ</h1>
-
-            <ul className="text-sm font-medium flex flex-col gap-2 mt-8">
-              <li className="flex gap-2 items-center text-blue-500">
-                <FaCheckCircle size={20} />
-                <p className="text-gray-500 font-semibold">Equipe técnica altamente qualificada e treinada</p>
-              </li>
-
-              <li className="flex gap-2 items-center text-blue-500">
-                <FaCheckCircle size={20} />
-                <p className="text-gray-500 font-semibold">Relacionamento direto com a Diretoria</p>
-              </li>
-
-              <li className="flex gap-2 items-center text-blue-500">
-                <FaCheckCircle size={20} />
-                <p className="text-gray-500 font-semibold">Desenvolvimento de projetos customizados</p>
-              </li>
-
-              <li className="flex gap-2 items-center text-blue-500">
-                <FaCheckCircle size={20} />
-                <p className="text-gray-500 font-semibold">Atendimento às normas vigentes</p>
-              </li>
-
-              <li className="flex gap-2 items-center text-blue-500">
-                <FaCheckCircle size={20} />
-                <p className="text-gray-500 font-semibold">Gestão do relacionamento pré e pós-venda</p>
-              </li>
+      <section className="py-16 md:py-20">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <SectionHeading eyebrow="Sobre a CTZ" title="Mais de 30 anos entregando obras com seriedade" subtitle="Desde 1993, a CTZ executa projetos e obras de engenharia elétrica, retrofit de cabines e manutenção, nos mais variados ramos de atividade de nossos clientes." />
+            <ul className="mt-8 space-y-3">
+              {diferenciais.map((d) => (
+                <li key={d} className="flex items-start gap-3 text-gray-700"><FaCheckCircle className="mt-1 shrink-0 text-accent-dark" /> {d}</li>
+              ))}
             </ul>
-
-            <div className="flex flex-col sm:flex-row sm:gap-8 w-full justify-center mt-8">
-
-              <div className="justify-center py-8 w-full sm:w-36 px-12 flex flex-col gap-1 items-center rounded shadow-lg border border-b-8 border-b-blue-500 scale-75 sm:scale-100 mx-auto sm:mx-0">
-                <FaBriefcase size={40} color={"#002D72"} />
-                <p className="text-gray-500 font-semibold">Desde</p>
-                <p className="text-2xl text-[#002D72] font-black">1993</p>
-              </div>
-
-              <div className="justify-center py-8 w-full sm:w-36 px-12 flex flex-col gap-1 items-center rounded shadow-lg border border-b-8 border-b-blue-500 scale-75 sm:scale-100 mx-auto sm:mx-0">
-                <FaAward size={40} color={"#002D72"} />
-                <p className="text-gray-500 font-semibold">Cliente</p>
-                <p className="text-2xl text-[#002D72] font-black">80+</p>
-              </div>
-
-              <div className="justify-center py-8 w-full sm:w-36 px-12 flex flex-col gap-1 items-center rounded shadow-lg border border-b-8 border-b-blue-500 scale-75 sm:scale-100 mx-auto sm:mx-0">
-                <FaClipboardCheck size={40} color={"#002D72"} />
-                <p className="text-gray-500 font-semibold">Projetos</p>
-                <p className="text-2xl text-[#002D72] font-black">200+</p>
-              </div>
-
+            <Link href="/institucional" className="btn-primary mt-8">Conheça nossa história</Link>
+          </div>
+          <div className="relative">
+            <Image src={CTZLOCAL} alt="Sede da CTZ em São Paulo" sizes="(min-width:1024px) 50vw, 100vw" className="h-[380px] w-full rounded-lg object-cover shadow-xl" />
+            <div className="absolute -bottom-5 left-5 rounded-md bg-accent px-5 py-3 text-brand-dark shadow-lg">
+              <p className="text-2xl font-extrabold leading-none">30+ anos</p>
+              <p className="text-xs font-semibold">de experiência</p>
             </div>
           </div>
-
-          <div className="w-full relative rounded">
-            <Image src={CTZLOCAL} alt={""} width={600} height={600} className="w-full h-[400px] rounded" style={{ objectFit: "cover" }} />
-          </div>
-
-          
         </div>
-      </div>
+      </section>
 
-      <div className="w-full py-12">
-        <div className="w-full h-full max-w-[1200px] mx-auto flex flex-col gap-4 mb-8 px-8">
-
-          <div>
-            <h2 className="text-sm text-center lg:text-start">CTZ</h2>
-            <h1 className="text-2xl text-[#002D72] font-bold text-center lg:text-start">Conheça nossa história</h1>
-          </div>
-
-          <div>
-            Desde 1993 quando da sua fundação, a CTZ se consolidou como uma empresa de alto padrão de qualidade e seriedade na execução de Instalações Elétricas, Prevenção e Combate a Incêndio, Montagens Eletromecânicas, Montagem de Quadros, Painéis de Baixa, Tensão, Consultorias e Contratos de Manutenção.
+      <section className="bg-brand-50 py-16 md:py-20">
+        <div className="container-x">
+          <SectionHeading eyebrow="Setores" title="Áreas de atuação" subtitle="Experiência em empreendimentos de diferentes portes e níveis de criticidade." />
+          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3">
+            {setores.map((s) => (
+              <Link key={s.nome} href={`/portfolio/${s.id}`} className="group flex items-center gap-4 rounded-lg border border-gray-200 bg-white p-4 transition-colors hover:border-brand hover:bg-brand hover:text-white md:p-5">
+                <s.icon size={26} className="shrink-0 text-brand group-hover:text-accent" />
+                <span className="text-sm font-bold md:text-base">{s.nome}</span>
+              </Link>
+            ))}
           </div>
         </div>
+      </section>
 
-        <div className="w-full h-full max-w-[1200px] mx-auto flex flex-col md:flex-row justify-center gap-8 px-8">
-          <div className="py-8 px-12 md:px-12 bg-blue-500 text-white w-full sm:w-72 rounded mx-auto">
-            <FaGlobeAmericas size={40}/>
-            <h1 className="text-xl md:text-2xl font-bold my-4">Missão</h1>
-            <p>Oferecer as melhores soluções em serviços de engenharia, contribuindo com a qualidade de vida e o bem-estar dos consumidores, através de uma gestão sustentável</p>
-          </div>
-          <div className="py-8 px-12 bg-blue-500 text-white w-full sm:w-72 rounded mx-auto">
-            <FaPuzzlePiece size={40}/>
-            <h1 className="text-xl md:text-2xl font-bold my-4">Visão</h1>
-            <p>Buscar o melhor resultado por meio de equipes bem treinadas e motivadas a promover o melhor serviço, tornando a CTZ referência no mercado.</p>
-          </div>
-          <div className="py-8 px-12 bg-blue-500 text-white w-full sm:w-72 rounded mx-auto">
-            <FaLeaf size={40}/>
-            <h1 className="text-xl md:text-2xl font-bold my-4">Valores</h1>
-            <p>Transparência, Ética, Sustentabilidade, Excelência em Qualidade e Valorização dos Colaboradores.</p>
-          </div>
-        </div>
-      </div>
-
-      <div className="w-full py-12">
-          <div className="w-full h-full max-w-[1200px] mx-auto px-8">
-            <div className="flex flex-col lg:flex-row justify-center lg:justify-between items-center gap-8 mb-8 w-full">
-              <div>
-                <h2 className="text-sm text-center lg:text-start">Nossos clientes</h2>
-                <h1 className="text-2xl text-[#002D72] font-bold text-center lg:text-start">Parcerias de sucesso</h1>
-              </div>
-
-              <Link href="/portfolio" className="py-4 px-12 rounded text-white bg-blue-500 font-bold text-nowrap hover:opacity-90">Portfólio</Link>
+      {projetosDestaque.length > 0 && (
+        <section className="py-16 md:py-20">
+          <div className="container-x">
+            <SectionHeading eyebrow="Obras de destaque" title="Grandes projetos que assinamos" />
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {projetosDestaque.slice(0, 6).map((p) => <ProjetoCard key={p.titulo} p={p} />)}
             </div>
-
-            <div className="w-full h-[300px] bg-blue-700 text-white text-center">
-              WIP: Aqui Lista de clientes da CTZ
-            </div>
-
+            <div className="mt-8 text-center"><Link href="/portfolio" className="btn-primary">Ver portfólio completo</Link></div>
           </div>
+        </section>
+      )}
+
+      <section className="py-16 md:py-20">
+        <div className="container-x">
+          <SectionHeading center eyebrow="Quem confia na CTZ" title="Clientes e parceiros" />
+          <ul className="mt-10 flex flex-wrap justify-center gap-3">
+            {clientes.map((c) => (
+              <li key={c} className="rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-brand">{c}</li>
+            ))}
+          </ul>
+          <div className="mt-8 text-center"><Link href="/portfolio" className="font-bold text-brand underline-offset-4 hover:text-accent-dark hover:underline">Ver todas as obras →</Link></div>
         </div>
+      </section>
 
-    </div>
-  )
-};
-
-
-
-// export default function Home() {
-//   return (
-//     <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-//       <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-//         <Image
-//           className="dark:invert"
-//           src="/next.svg"
-//           alt="Next.js logo"
-//           width={180}
-//           height={38}
-//           priority
-//         />
-//         <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-//           <li className="mb-2">
-//             Get started by editing{" "}
-//             <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-//               src/app/page.tsx
-//             </code>
-//             .
-//           </li>
-//           <li>Save and see your changes instantly.</li>
-//         </ol>
-
-//         <div className="flex gap-4 items-center flex-col sm:flex-row">
-//           <a
-//             className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-//             href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-//             target="_blank"
-//             rel="noopener noreferrer"
-//           >
-//             <Image
-//               className="dark:invert"
-//               src="/vercel.svg"
-//               alt="Vercel logomark"
-//               width={20}
-//               height={20}
-//             />
-//             Deploy now
-//           </a>
-//           <a
-//             className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-//             href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-//             target="_blank"
-//             rel="noopener noreferrer"
-//           >
-//             Read our docs
-//           </a>
-//         </div>
-//       </main>
-//       <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-//         <a
-//           className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-//           href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-//           target="_blank"
-//           rel="noopener noreferrer"
-//         >
-//           <Image
-//             aria-hidden
-//             src="/file.svg"
-//             alt="File icon"
-//             width={16}
-//             height={16}
-//           />
-//           Learn
-//         </a>
-//         <a
-//           className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-//           href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-//           target="_blank"
-//           rel="noopener noreferrer"
-//         >
-//           <Image
-//             aria-hidden
-//             src="/window.svg"
-//             alt="Window icon"
-//             width={16}
-//             height={16}
-//           />
-//           Examples
-//         </a>
-//         <a
-//           className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-//           href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-//           target="_blank"
-//           rel="noopener noreferrer"
-//         >
-//           <Image
-//             aria-hidden
-//             src="/globe.svg"
-//             alt="Globe icon"
-//             width={16}
-//             height={16}
-//           />
-//           Go to nextjs.org →
-//         </a>
-//       </footer>
-//     </div>
-//   );
-// }
+      <CtaBand />
+    </>
+  );
+}

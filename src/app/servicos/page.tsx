@@ -1,48 +1,34 @@
-"use client";
-
-import { servicesList2 } from "@/utils/infos";
-import Image, { StaticImageData } from "next/image";
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { FaArrowRight } from "react-icons/fa";
+import { servicesList2 } from "@/utils/infos";
+import { CtaBand, PageHeader } from "@/components/ui";
 
+export const metadata: Metadata = { title: "Serviços", description: "Cabeamento estruturado, cabine primária, retrofit, instalações elétricas e manutenção." };
 
 export default function Servicos() {
   return (
-    <div className="w-full max-w-[1200px] mx-auto">
-      <div className="w-full max-w-[1200px]">
-        <h1 className="text-center text-3xl font-bold mb-16 mt-8 text-[#002D72]">Conheça Nossos Serviços</h1>
-      </div>
-
-      <div className="w-full grid grid-col-1 lg:grid-cols-2 gap-12 px-12 max-w-full">
-        {
-          servicesList2.map((item, index) => ( <Item key={index} item={item} /> ))
-        }
-      </div>
-
-      <div className="h-20"/>
-    </div>
-  )
-};
-
-
-function Item({ item }: { item: { img: StaticImageData, titulo: string, descricao: string, id: number } }) {
-  return (
-    <div className="flex md:gap-12 gap-4 max-w-[800px] w-full mx-auto items-center p-4 md:flex-row flex-col border-b-[#002D72] border-b-2">
-      <div className="max-w-[500px]">
-        <Image src={item.img} alt={item.titulo} className="h-48 object-cover w-[300px]" />
-      </div>
-
-      <div className="font-semibold flex flex-col items-center md:items-start">
-        <h1 className="text-[#002D72] leading-relaxed">
-          {item.titulo}
-        </h1>
-        <h2 className="text-gray-600 text-sm leading-relaxed md:my-4 my-2">
-          {item.descricao}
-        </h2>
-
-        <Link href={`/servicos/${item.id}`} className="py-4 px-8 rounded text-white bg-blue-500 font-bold text-nowrap text-sm hover:opacity-90">
-          Saiba Mais
-        </Link>
-      </div>
-    </div>
-  )
+    <>
+      <PageHeader title="Serviços" subtitle="Soluções completas para a infraestrutura elétrica e de dados da sua empresa." crumbs={[{ label: "Serviços" }]} />
+      <section className="py-16">
+        <div className="container-x grid gap-8 md:grid-cols-2">
+          {servicesList2.map((s) => (
+            <article key={s.id} className="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
+              <div className="relative h-52">
+                <Image src={s.img} alt="" fill sizes="(min-width:768px) 50vw, 100vw" quality={60} className="object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/80 to-transparent" />
+                <h2 className="absolute bottom-4 left-5 right-5 text-xl font-bold text-white">{s.titulo}</h2>
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="flex-1 leading-relaxed text-gray-600">{s.descricao}</p>
+                <Link href={`/servicos/${s.id}`} className="mt-5 inline-flex items-center gap-2 font-bold text-brand hover:text-accent-dark">Saiba mais <FaArrowRight size={12} /></Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <CtaBand />
+    </>
+  );
 }

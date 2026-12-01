@@ -1,145 +1,91 @@
-'use client';
-
-import { redirectToWhatsapp } from "@/utils";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { FaCheck, FaChevronDown } from "react-icons/fa";
 import { servicesList2 } from "@/utils/infos";
-import React, { useMemo, useState } from "react";
-import { FaCheck, FaChevronDown, FaChevronUp } from "react-icons/fa";
+import { CtaBand, PageHeader, SectionHeading } from "@/components/ui";
 
+type Props = { params: Promise<{ id: string }> };
 
-interface Params {
-  id: string;
+export function generateStaticParams() {
+  return servicesList2.map((s) => ({ id: String(s.id) }));
 }
 
-export default function ServiceId({ params }: { params: Promise<Params> }) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const s = servicesList2.find((x) => x.id === Number(id));
+  return s ? { title: s.titulo, description: s.descricao } : {};
+}
 
-  const unwrappedParams = React.use(params);
-  
-  const service = useMemo(() => {
-    return servicesList2.find((service) => service.id === Number(unwrappedParams.id));
-  }, [unwrappedParams.id])
+type Feature = { description: string; icon: React.ReactNode };
 
-  const iconsClassName = `grid md:grid-cols-2 grid-cols-1 gap-12 xl:grid-cols-${ service.icons.length > 4 ? 4 : service.icons.length }`
-  const icons2ClassName = `w-full max-w-[1200px] grid md:grid-cols-2 grid-cols-1 gap-8 py-12 px-8 lg:px-0 xl:grid-cols-${ service?.icons2?.length > 4 ? 4 : service?.icons2?.length ?? 0 }`
-
+function Features({ items }: { items: Feature[] }) {
   return (
-    <div className="w-full max-w-[1200px] mx-auto">
-      <div className="w-full max-w-[1200px] px-8 lg:px-0">
-        <h1 className="text-center text-3xl font-bold mt-8 text-[#002D72]">{service.titulo}</h1>
-        <h2 className="text-center text-lg text-[#002D72] leading-relaxed">{service.descricao}</h2>
-      </div>
-
-      <div className="w-full max-w-[1200px] px-8 lg:px-0 py-12">
-        {service.icons_title &&
-        <h1 className="mb-8 text-center text-[#002D72] leading-relaxed text-lg">{service?.icons_title}</h1>
-        }
-
-        <div className={iconsClassName}>
-          {
-            service.icons.map((icon, index) => (<Item key={index} {...icon} />))
-          }
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((f) => (
+        <div key={f.description} className="rounded-lg border border-gray-200 border-t-4 border-t-accent bg-white p-6 shadow-sm">
+          <span className="text-brand">{f.icon}</span>
+          <p className="mt-4 font-semibold leading-snug text-brand">{f.description}</p>
         </div>
-      </div>
-
-      <div className="w-full max-w-[1200px] py-12 px-8">
-        <h1 className="text-center text-lg text-[#002D72] leading-relaxed font-semibold">{service.subtitle}</h1>
-
-        <div className="h-12"/>
-
-        <div className="w-full grid gap-8 md:grid-cols-2 lg:grid-cols-4 grid-cols-1">
-          {
-            service.steps.map((step, index) => (<StepItem key={index} step={step} />))
-          }
-        </div>
-      </div>
-      
-
-      {service?.icons2?.length > 0 &&
-      <div className={icons2ClassName}>
-        {
-          service.icons2.map((icon, index) => (<Item key={index} {...icon} />))
-        }
-      </div>
-      }
-
-      <div className="w-full py-12">
-        <div className="max-w-[1200px] bg-[#002D72] min-h-[250px] py-8 px-16 flex justify-around items-center flex-col gap-8 lg:flex-row">
-          <div>
-            <h1 className="text-2xl font-bold text-white text-center">Solicitar orçamento</h1>
-            <p className="text-gray-200 text-center">Solicite um orçamento dos serviços que oferecemos</p>
-          </div>
-          <div onClick={() => redirectToWhatsapp()} className="py-4 px-12 rounded text-white bg-blue-500 font-bold text-nowrap scale-125 hover:opacity-90 cursor-pointer">Entrar em contato</div>
-        </div>
-      </div>
-
-      <div className="w-full max-w-[1200px] py-12 px-8">
-        <h1 className="text-center text-3xl font-bold mt-8 text-[#002D72] mb-8">Perguntas frequentes</h1>
-        <div className="w-full flex flex-col gap-2">
-          {
-            service.faq.map((faq, index) => (<FaqItem key={index} {...faq} />))
-          }
-        </div>
-      </div>
-
-
-
+      ))}
     </div>
   );
-};
+}
 
+export default async function ServiceId({ params }: Props) {
+  const { id } = await params;
+  const service = servicesList2.find((s) => s.id === Number(id));
+  if (!service) notFound();
 
-function FaqItem({ question,answer }: { question, answer }) {
-  const [isOpen, setIsOpen] = useState(false);
   return (
-    <div className="w-full text-[#002D72] bg-white p-4 border">
-      <div className="flex gap-4 items-center cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
-        <div>
-          {
-          isOpen
-          ? <FaChevronUp size={20} />
-          : <FaChevronDown size={20} />
-          }
+    <>
+      <PageHeader title={service.titulo} subtitle={service.descricao} crumbs={[{ label: "Serviços", href: "/servicos" }, { label: service.titulo }]} />
+
+      <section className="py-14">
+        <div className="container-x">
+          {service.icons_title && <p className="mb-8 max-w-3xl text-lg font-semibold text-brand">{service.icons_title}</p>}
+          <Features items={service.icons} />
         </div>
-        <p className="text-md font-semibold">{question}</p>
-      </div>
-      {isOpen && <div className="mt-4 whitespace-pre-line">{answer}</div>}
-    </div>
-  )
-  
-}
+      </section>
 
+      <section className="bg-brand-50 py-14">
+        <div className="container-x">
+          <p className="max-w-3xl text-lg leading-relaxed text-brand">{service.subtitle}</p>
+          <ul className="mt-8 grid gap-4 md:grid-cols-2">
+            {service.steps.map((step) => (
+              <li key={step} className="flex gap-3 rounded-lg bg-white p-4 shadow-sm">
+                <FaCheck className="mt-1 shrink-0 text-accent-dark" /> <span className="text-gray-700">{step}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-function StepItem(item: any) {
-  return (
-    <div className="w-full flex gap-4 items-center p-4 text-[#002D72] bg-white">
-      <div>
-        <FaCheck size={20} />
-      </div>
-      <p className="text-md">{item.step}</p>
-    </div>
-  )
-}
+      {service.icons2?.length > 0 && (
+        <section className="py-14"><div className="container-x"><Features items={service.icons2} /></div></section>
+      )}
 
-function Item(item: any) {
+      {service.faq?.length > 0 && (
+        <section className="pb-16 pt-4">
+          <div className="container-x max-w-3xl">
+            <SectionHeading eyebrow="Dúvidas" title="Perguntas frequentes" />
+            <div className="mt-8 space-y-3">
+              {service.faq.map((f) => (
+                <details key={f.question} className="group rounded-lg border border-gray-200 bg-white">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 font-semibold text-brand [&::-webkit-details-marker]:hidden">
+                    {f.question}
+                    <FaChevronDown size={14} className="shrink-0 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <div className="whitespace-pre-line border-t border-gray-100 p-4 text-sm leading-relaxed text-gray-600">
+                    {f.answer.split("\n").map((l: string) => l.trim()).join("\n")}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
-  return (
-
-    <div className="p-8 bg-blue-500 text-white w-full sm:w-72 rounded mx-auto">
-    {item.icon}
-    <h1 className="text-md md:text-xl font-bold my-4">{item.description}</h1>
-    {/* <p>{item.description}</p> */}
-  </div>
-  )
-  return (
-    <div
-      className="w-full h-full px-8 py-4 flex flex-col justify-between hover:opacity-95 text-[#002D72] bg-white border-b-2 border-b-[#002D72]"
-    >
-      <div>
-      <p className="text-sm font-bold">{item.description}</p>
-      </div>
-
-      <div className="flex justify-end">
-      {item.icon}
-      </div>
-    </div>
-  )
+      <CtaBand title="Solicitar orçamento" text="Conte-nos sobre a sua necessidade e retornamos com uma proposta técnica." />
+    </>
+  );
 }

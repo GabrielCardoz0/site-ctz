@@ -1,59 +1,39 @@
-"use client";
-
-import { redirectToFacebook, redirectToInstagram, redirectToWhatsapp } from "@/utils";
+import type { Metadata } from "next";
+import { FaClock, FaEnvelope, FaFacebook, FaInstagram, FaMapMarkerAlt, FaWhatsapp } from "react-icons/fa";
+import ContactForm from "@/components/contactForm";
+import { PageHeader } from "@/components/ui";
 import { infos } from "@/utils/infos";
-import { FaEnvelope, FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { facebookLink, instagramLink, whatsappLink } from "@/utils";
 
+export const metadata: Metadata = { title: "Contato", description: "Solicite um orçamento ou tire dúvidas com a equipe de engenharia da CTZ." };
 
 export default function Contato() {
+  const row = "flex items-start gap-4";
+  const ico = "mt-1 shrink-0 text-accent";
   return (
-    <div className="w-full mx-auto max-w-[1200px] flex gap-12 flex-col lg:flex-row py-12">
-      <div className="w-full px-8">
-        <h1 className="text-2xl text-[#002D72] font-bold">Como podemos te ajudar?</h1>
-        <h2 className="text-sm text-gray-600">Entre em contato com um de nossos especialistas e tire todas as suas dúvidas?</h2>
-
-        <form>
-          <div className="flex flex-col gap-4 mt-8">
-            <input type="text" placeholder="Nome" className="w-full p-4 border border-gray-300 rounded" />
-            <input type="email" placeholder="E-mail" className="w-full p-4 border border-gray-300 rounded" />
-            <input type="text" placeholder="Telefone" className="w-full p-4 border border-gray-300 rounded" />
-            <input type="text" placeholder="Assunto" className="w-full p-4 border border-gray-300 rounded" />
-            <textarea placeholder="Mensagem" className="w-full p-4 border border-gray-300 rounded min-h-[150px]"></textarea>
-            <button className="py-4 px-12 rounded text-white bg-[#002D72] font-bold text-nowrap hover:opacity-90">Enviar</button>
-          </div>
-        </form>
-      </div>
-
-      <div className="w-full flex justify-center items-start">
-
-        <div className="bg-[#002D72] py-8 px-12 rounded text-white flex flex-col gap-8">
+    <>
+      <PageHeader title="Contato" subtitle="Fale com um de nossos especialistas e tire todas as suas dúvidas." crumbs={[{ label: "Contato" }]} />
+      <section className="py-14">
+        <div className="container-x grid gap-12 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <h2 className="text-sm">Outros canais</h2>     
-            <h1 className="text-2xl font-bold">Contato</h1>
+            <h2 className="text-2xl font-extrabold text-brand">Solicite um orçamento</h2>
+            <p className="mb-6 mt-2 text-gray-600">Preencha os dados e sua mensagem será enviada diretamente para nossa equipe.</p>
+            <ContactForm />
           </div>
 
-          <div className='hover:opacity-90 sm:flex gap-2 text-lg font-semibold justify-center items-center bg-white py-2 px-8 rounded text-[#002D72] cursor-pointer' onClick={() => redirectToWhatsapp()}>
-            <FaWhatsapp size={20} className="hidden sm:block" />
-            <p className="sm:hidden block">Whatsapp</p>
-            <p>{infos.phone}</p>
-          </div>
-
-          <div className="flex flex-col gap-2">
-              <div className="flex gap-2 items-center cursor-pointer">
-                <FaEnvelope size={20} />
-                <p>{infos.email}</p>
-              </div>
-              <div className="flex gap-2 items-center cursor-pointer" onClick={redirectToInstagram}>
-                <FaInstagram size={20} />
-                <p>{infos.instagram}</p>
-              </div>
-              <div className="flex gap-2 items-center cursor-pointer" onClick={redirectToFacebook}>
-                <FaFacebook size={20} />
-                <p>{infos.facebook}</p>
-              </div>
-          </div>
+          <aside className="h-fit space-y-5 rounded-lg bg-brand p-8 text-white">
+            <h2 className="text-xl font-bold">Outros canais</h2>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-accent w-full"><FaWhatsapp size={18} /> {infos.phone}</a>
+            <ul className="space-y-4 text-sm">
+              <li className={row}><FaEnvelope className={ico} /><a href={`mailto:${infos.email}`} className="break-all hover:text-accent">{infos.email}</a></li>
+              <li className={row}><FaMapMarkerAlt className={ico} /><span>R. Cap. Alberto Mendes Júnior, 886<br />Jardim França, São Paulo - SP</span></li>
+              <li className={row}><FaClock className={ico} /><span>{infos.businessHours[0]}<br />Emergências 24h</span></li>
+              <li className={row}><FaInstagram className={ico} /><a href={instagramLink} target="_blank" rel="noopener noreferrer" className="hover:text-accent">@{infos.instagram}</a></li>
+              <li className={row}><FaFacebook className={ico} /><a href={facebookLink} target="_blank" rel="noopener noreferrer" className="hover:text-accent">{infos.facebook}</a></li>
+            </ul>
+          </aside>
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
-};
+}

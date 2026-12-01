@@ -19,7 +19,7 @@ export const homeImages = [
     description: "A CTZ é especializada em cabine primária e serviços de manutenção.",
   },
   { img: secondImage,
-    firstTitle: "-- CTZ --",
+    firstTitle: "Disponibilidade 24h",
     title: "Seu negócio não pode parar por falta de energia elétrica",
     description: "A CTZ trabalha 24 horas, 7 dias por semana, 365 dias por ano.",
   },
