@@ -4,48 +4,32 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { FaBars, FaTimes, FaWhatsapp, FaPhoneAlt } from "react-icons/fa";
-import logo from "../../public/logo-full-white.svg";
+import logo from "../../public/logo-full-color.svg";
 import { infos, sitePages } from "@/utils/infos";
 import { classNames, whatsappLink } from "@/utils";
 
 export default function Topbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-
   useEffect(() => setOpen(false), [pathname]);
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [open]);
 
   const isActive = (path: string) => (path === "/" ? pathname === "/" : pathname.startsWith(path));
 
   return (
-    <header className="sticky top-0 z-50 bg-brand shadow-md">
-      <div className="hidden bg-brand-dark text-xs text-white/80 md:block">
-        <div className="container-x flex items-center justify-between py-2">
-          <span>{infos.businessHours[0]} · Atendimento emergencial 24h</span>
-          <a href={`mailto:${infos.email}`} className="hover:text-white">{infos.email}</a>
-        </div>
-      </div>
-
-      <div className="container-x flex items-center justify-between py-3">
-        <Link href="/" aria-label="CTZ - página inicial">
-          <Image src={logo} alt="CTZ" width={130} priority />
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
+      <div className="container-x flex h-16 items-center justify-between gap-6">
+        <Link href="/" aria-label="CTZ - página inicial" className="shrink-0">
+          <Image src={logo} alt="CTZ" width={112} priority />
         </Link>
 
         <nav aria-label="Principal" className="hidden md:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex gap-7 text-sm font-medium">
             {sitePages.map((item) => (
               <li key={item.path}>
                 <Link
                   href={item.path}
                   aria-current={isActive(item.path) ? "page" : undefined}
-                  className={classNames(
-                    "rounded px-4 py-2 text-sm font-semibold transition-colors hover:text-accent",
-                    isActive(item.path) ? "text-accent" : "text-white"
-                  )}
+                  className={classNames("py-5 hover:text-brand", isActive(item.path) ? "border-b-2 border-brand text-brand" : "text-slate-600")}
                 >
                   {item.title}
                 </Link>
@@ -54,43 +38,36 @@ export default function Topbar() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-accent hidden sm:inline-flex">
-            <FaWhatsapp size={18} /> Solicitar orçamento
-          </a>
-          <button
-            type="button"
-            className="rounded p-2 text-white md:hidden"
-            aria-label={open ? "Fechar menu" : "Abrir menu"}
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-          >
-            {open ? <FaTimes size={22} /> : <FaBars size={22} />}
-          </button>
+        <div className="hidden items-center gap-5 lg:flex">
+          <a href={`tel:+${infos.whatsapp}`} className="text-sm font-semibold text-slate-800 hover:text-brand">{infos.phone}</a>
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-primary py-2.5">Solicitar orçamento</a>
         </div>
+
+        <button
+          type="button"
+          className="text-sm font-semibold text-slate-800 md:hidden"
+          aria-expanded={open}
+          aria-controls="menu-mobile"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Fechar" : "Menu"}
+        </button>
       </div>
 
       {open && (
-        <div className="absolute inset-x-0 top-full max-h-[calc(100vh-4rem)] overflow-y-auto bg-brand pb-6 shadow-lg md:hidden">
-          <ul className="container-x flex flex-col py-4">
+        <div id="menu-mobile" className="border-t border-slate-200 bg-white md:hidden">
+          <ul className="container-x py-2">
             {sitePages.map((item) => (
-              <li key={item.path} className="border-b border-white/10">
-                <Link
-                  href={item.path}
-                  className={classNames("block py-4 text-lg font-semibold", isActive(item.path) ? "text-accent" : "text-white")}
-                >
+              <li key={item.path}>
+                <Link href={item.path} className={classNames("block py-3 font-medium", isActive(item.path) ? "text-brand" : "text-slate-700")}>
                   {item.title}
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="container-x flex flex-col gap-3 pt-4">
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-accent">
-              <FaWhatsapp size={18} /> Solicitar orçamento
-            </a>
-            <a href={`tel:+${infos.whatsapp}`} className="btn-outline">
-              <FaPhoneAlt size={14} /> {infos.phone}
-            </a>
+          <div className="container-x grid gap-2 pb-5">
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-primary">Solicitar orçamento</a>
+            <a href={`tel:+${infos.whatsapp}`} className="btn-secondary">Ligar {infos.phone}</a>
           </div>
         </div>
       )}

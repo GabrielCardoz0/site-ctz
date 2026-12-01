@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Topbar from "@/components/topbar";
 import Footer from "@/components/footer";
-import WhatsappFab from "@/components/whatsappFab";
+
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
@@ -34,7 +34,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Topbar />
         <main>{children}</main>
         <Footer />
-        <WhatsappFab />
       </body>
     </html>
   );

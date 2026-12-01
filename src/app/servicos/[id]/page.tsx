@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FaCheck, FaChevronDown } from "react-icons/fa";
+import { whatsappLink } from "@/utils";
 import { servicesList2 } from "@/utils/infos";
-import { CtaBand, PageHeader, SectionHeading } from "@/components/ui";
+import { ContactStrip, Faq, PageHeader } from "@/components/ui";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -13,20 +14,18 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const s = servicesList2.find((x) => x.id === Number(id));
-  return s ? { title: s.titulo, description: s.descricao } : {};
+  return s ? { title: s.titulo, description: s.subtitle } : {};
 }
 
-type Feature = { description: string; icon: React.ReactNode };
-
-function Features({ items }: { items: Feature[] }) {
+function List({ title, items }: { title: string; items: string[] }) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {items.map((f) => (
-        <div key={f.description} className="rounded-lg border border-gray-200 border-t-4 border-t-accent bg-white p-6 shadow-sm">
-          <span className="text-brand">{f.icon}</span>
-          <p className="mt-4 font-semibold leading-snug text-brand">{f.description}</p>
-        </div>
-      ))}
+    <div>
+      <h2 className="font-bold text-slate-900">{title}</h2>
+      <ul className="mt-3 space-y-2">
+        {items.map((t) => (
+          <li key={t} className="flex gap-3"><span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 bg-brand" />{t}</li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -36,56 +35,45 @@ export default async function ServiceId({ params }: Props) {
   const service = servicesList2.find((s) => s.id === Number(id));
   if (!service) notFound();
 
+  const beneficios = [...service.icons, ...(service.icons2 ?? [])].map((i) => i.description);
+  const outros = servicesList2.filter((s) => s.id !== service.id);
+
   return (
     <>
       <PageHeader title={service.titulo} subtitle={service.descricao} crumbs={[{ label: "Serviços", href: "/servicos" }, { label: service.titulo }]} />
 
-      <section className="py-14">
-        <div className="container-x">
-          {service.icons_title && <p className="mb-8 max-w-3xl text-lg font-semibold text-brand">{service.icons_title}</p>}
-          <Features items={service.icons} />
-        </div>
-      </section>
-
-      <section className="bg-brand-50 py-14">
-        <div className="container-x">
-          <p className="max-w-3xl text-lg leading-relaxed text-brand">{service.subtitle}</p>
-          <ul className="mt-8 grid gap-4 md:grid-cols-2">
-            {service.steps.map((step) => (
-              <li key={step} className="flex gap-3 rounded-lg bg-white p-4 shadow-sm">
-                <FaCheck className="mt-1 shrink-0 text-accent-dark" /> <span className="text-gray-700">{step}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {service.icons2?.length > 0 && (
-        <section className="py-14"><div className="container-x"><Features items={service.icons2} /></div></section>
-      )}
-
-      {service.faq?.length > 0 && (
-        <section className="pb-16 pt-4">
-          <div className="container-x max-w-3xl">
-            <SectionHeading eyebrow="Dúvidas" title="Perguntas frequentes" />
-            <div className="mt-8 space-y-3">
-              {service.faq.map((f) => (
-                <details key={f.question} className="group rounded-lg border border-gray-200 bg-white">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 font-semibold text-brand [&::-webkit-details-marker]:hidden">
-                    {f.question}
-                    <FaChevronDown size={14} className="shrink-0 transition-transform group-open:rotate-180" />
-                  </summary>
-                  <div className="whitespace-pre-line border-t border-gray-100 p-4 text-sm leading-relaxed text-gray-600">
-                    {f.answer.split("\n").map((l: string) => l.trim()).join("\n")}
-                  </div>
-                </details>
-              ))}
-            </div>
+      <section className="py-12">
+        <div className="container-x grid gap-12 lg:grid-cols-[2fr_1fr]">
+          <div className="space-y-10">
+            <p className="max-w-2xl text-lg text-slate-800">{service.subtitle}</p>
+            <List title="O que fazemos" items={service.steps} />
+            {service.icons_title && <p className="max-w-2xl">{service.icons_title}</p>}
+            <List title="Benefícios" items={beneficios} />
+            {service.faq?.length > 0 && (
+              <div>
+                <h2 className="mb-3 font-bold text-slate-900">Perguntas frequentes</h2>
+                <Faq items={service.faq} />
+              </div>
+            )}
           </div>
-        </section>
-      )}
 
-      <CtaBand title="Solicitar orçamento" text="Conte-nos sobre a sua necessidade e retornamos com uma proposta técnica." />
+          <aside className="h-fit space-y-8 lg:sticky lg:top-24">
+            <div className="border border-slate-200 p-6">
+              <p className="font-bold text-slate-900">Solicite um orçamento</p>
+              <p className="mt-1 text-sm text-slate-600">Envie o local e as características da instalação para uma avaliação técnica.</p>
+              <a href={whatsappLink(`Olá, gostaria de um orçamento para: ${service.titulo}`)} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4 w-full">Falar no WhatsApp</a>
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-slate-900">Outros serviços</p>
+              <ul className="mt-2 space-y-1 text-sm">
+                {outros.map((s) => <li key={s.id}><Link href={`/servicos/${s.id}`} className="text-brand hover:underline">{s.titulo}</Link></li>)}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <ContactStrip />
     </>
   );
 }

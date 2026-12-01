@@ -1,58 +1,46 @@
 "use client";
 
 import { FormEvent } from "react";
-import { FaWhatsapp } from "react-icons/fa";
 import { whatsappLink } from "@/utils";
 
-const field = "w-full rounded-md border border-gray-300 bg-white px-4 py-3 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20";
+const field = "w-full rounded-sm border border-slate-300 bg-white px-3 py-2.5 focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand";
+const label = "mb-1 block text-sm font-medium text-slate-800";
 
-export default function ContactForm() {
+export default function ContactForm({ servicos }: { servicos: string[] }) {
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
     const msg = [
       "Olá! Gostaria de solicitar um orçamento.",
       `Nome: ${d.get("nome")}`,
-      `E-mail: ${d.get("email")}`,
+      d.get("empresa") ? `Empresa: ${d.get("empresa")}` : "",
       `Telefone: ${d.get("telefone")}`,
+      `E-mail: ${d.get("email")}`,
       `Serviço: ${d.get("assunto")}`,
       `Mensagem: ${d.get("mensagem")}`,
-    ].join("\n");
+    ].filter(Boolean).join("\n");
     window.open(whatsappLink(msg), "_blank", "noopener,noreferrer");
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
-      <div>
-        <label htmlFor="nome" className="mb-1 block text-sm font-semibold">Nome *</label>
-        <input id="nome" name="nome" required autoComplete="name" className={field} />
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="email" className="mb-1 block text-sm font-semibold">E-mail *</label>
-          <input id="email" name="email" type="email" required autoComplete="email" className={field} />
-        </div>
-        <div>
-          <label htmlFor="telefone" className="mb-1 block text-sm font-semibold">Telefone *</label>
-          <input id="telefone" name="telefone" type="tel" required autoComplete="tel" className={field} />
-        </div>
-      </div>
-      <div>
-        <label htmlFor="assunto" className="mb-1 block text-sm font-semibold">Serviço de interesse</label>
+    <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
+      <div><label htmlFor="nome" className={label}>Nome</label><input id="nome" name="nome" required autoComplete="name" className={field} /></div>
+      <div><label htmlFor="empresa" className={label}>Empresa <span className="font-normal text-slate-500">(opcional)</span></label><input id="empresa" name="empresa" autoComplete="organization" className={field} /></div>
+      <div><label htmlFor="telefone" className={label}>Telefone</label><input id="telefone" name="telefone" type="tel" required autoComplete="tel" className={field} /></div>
+      <div><label htmlFor="email" className={label}>E-mail</label><input id="email" name="email" type="email" required autoComplete="email" className={field} /></div>
+      <div className="sm:col-span-2">
+        <label htmlFor="assunto" className={label}>Serviço</label>
         <select id="assunto" name="assunto" className={field}>
-          <option>Instalações elétricas</option>
-          <option>Cabine primária</option>
-          <option>Retrofit de cabines</option>
-          <option>Cabeamento estruturado</option>
+          {servicos.map((s) => <option key={s}>{s}</option>)}
           <option>Manutenção</option>
           <option>Outro</option>
         </select>
       </div>
-      <div>
-        <label htmlFor="mensagem" className="mb-1 block text-sm font-semibold">Mensagem *</label>
-        <textarea id="mensagem" name="mensagem" required rows={5} className={field} />
+      <div className="sm:col-span-2"><label htmlFor="mensagem" className={label}>Mensagem</label><textarea id="mensagem" name="mensagem" required rows={5} placeholder="Local da obra, tipo de instalação, prazo…" className={field} /></div>
+      <div className="sm:col-span-2">
+        <button type="submit" className="btn-primary">Enviar pelo WhatsApp</button>
+        <p className="mt-2 text-xs text-slate-500">A mensagem é aberta no WhatsApp para você revisar antes de enviar.</p>
       </div>
-      <button type="submit" className="btn-primary w-full sm:w-auto"><FaWhatsapp size={18} /> Enviar pelo WhatsApp</button>
     </form>
   );
 }

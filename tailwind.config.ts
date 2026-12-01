@@ -10,15 +10,9 @@ export default {
       colors: {
         brand: {
           DEFAULT: "#002D72",
-          dark: "#001B47",
-          light: "#1E4FA3",
-          50: "#F2F5FA",
+          dark: "#00204F",
+          hover: "#003A91",
         },
-        accent: {
-          DEFAULT: "#F5B400",
-          dark: "#D99E00",
-        },
-        ink: "#14213D",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],

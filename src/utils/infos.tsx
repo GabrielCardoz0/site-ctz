@@ -80,7 +80,7 @@ export const servicesList2 = [
     "descricao": "Seu negócio não pode parar por falta de energia elétrica!",
     icon: <LiaIndustrySolid size={45} />,
     img: secondImage,
-    subtitle: "A CTZ é Especializada em Cabine Primária e Serviços de Manutenção Escopo dos Serviços",
+    subtitle: "A CTZ é especializada na instalação e manutenção de cabines primárias, com escopo completo de serviços para manter sua operação funcionando com segurança.",
     steps: [
       "Manutenção preventiva e corretiva em cabine primária",
       "Laudos de SPDA",
@@ -118,22 +118,16 @@ export const servicesList2 = [
     img: thirdImage,
     subtitle: "A CTZ oferece as melhores soluções e serviços para implantação e adequação dos Sistemas de Proteção contra Descargas Atmosféricas (SPDA) de sua empresa.",
     steps: [
-      "Execução de Projetos em áreas de Missão Crítica",
-      "Infraestrutura física integrada que contempla dados, voz, imagem, automação e segurança",
-      "Cabeamento Horizontal e Backbone por: Cabos metálicos UTP, STP ou Crossover, Cabos óticos/Fibras Óticas",
-      "Certificação de cabeamento estruturado conforme normas vigentes",
+      "Projeto de SPDA conforme a ABNT NBR 5419",
+      "Instalação de captores, condutores de descida e malha de aterramento",
+      "Inspeção, medição de aterramento e laudo técnico de SPDA",
+      "Adequação de sistemas existentes às normas vigentes",
     ],
     icons: [
-      { description: "Garantia de Segurança para seus Dados, Informações e Comunicação", icon: <FaLock size={40} /> },
-      { description: "Projetos e Soluções sob Medida", icon: <FaPuzzlePiece size={40} /> },
-      { description: "Sinergia perfeita entre Tecnologia da Informação e Engenharia Elétrica", icon: <MdCable size={40} /> },
-      {  description: "Eficiência e Eficácia na Execução", icon: <FaBolt size={40} /> },
-    ],
-    icons2: [
-      { description: "Confiabilidade em Serviços, Equipamentos e Sistemas", icon: <FaCheckCircle size={40} /> },
-      { description: "Segurança e Qualidade", icon: <FaShieldAlt size={40} /> },
-      { description: "Disponibilidade e Operacionalidade do Sistema Garantida", icon: <FaServer size={40} /> },
-      {  description: "Experiência e Competência Técnica a serviço dos Clientes", icon: <FaUserTie size={40} /> },
+      { description: "Proteção de vidas e do patrimônio", icon: <FaShieldAlt size={40} /> },
+      { description: "Conformidade com a NBR 5419 e exigências do Corpo de Bombeiros", icon: <FaFileContract size={40} /> },
+      { description: "Projetos e soluções sob medida", icon: <FaPuzzlePiece size={40} /> },
+      { description: "Experiência e competência técnica a serviço dos clientes", icon: <FaUserTie size={40} /> },
     ],
     faq: [
       {
@@ -173,16 +167,10 @@ export const servicesList2 = [
 
     ],
     icons: [
-      { description: "Garantia de Segurança para seus Dados, Informações e Comunicação", icon: <FaLock size={40} /> },
-      { description: "Projetos e Soluções sob Medida", icon: <FaPuzzlePiece size={40} /> },
-      { description: "Sinergia perfeita entre Tecnologia da Informação e Engenharia Elétrica", icon: <MdCable size={40} /> },
-      {  description: "Eficiência e Eficácia na Execução", icon: <FaBolt size={40} /> },
-    ],
-    icons2: [
-      { description: "Confiabilidade em Serviços, Equipamentos e Sistemas", icon: <FaCheckCircle size={40} /> },
-      { description: "Segurança e Qualidade", icon: <FaShieldAlt size={40} /> },
-      { description: "Disponibilidade e Operacionalidade do Sistema Garantida", icon: <FaServer size={40} /> },
-      {  description: "Experiência e Competência Técnica a serviço dos Clientes", icon: <FaUserTie size={40} /> },
+      { description: "Projetos e soluções sob medida", icon: <FaPuzzlePiece size={40} /> },
+      { description: "Segurança e conformidade com a NBR 5410", icon: <FaShieldAlt size={40} /> },
+      { description: "Confiabilidade em serviços, equipamentos e sistemas", icon: <FaCheckCircle size={40} /> },
+      { description: "Experiência e competência técnica a serviço dos clientes", icon: <FaUserTie size={40} /> },
     ],
     faq: [
       {
@@ -210,7 +198,7 @@ Fonte: ENEL – https://www.enel.com.br/pt-saopaulo/cliente-sobrevida.html`
 //     "descricao": "Utilize o crédito do ICMS das suas contas de energia elétrica!",
 //     icon: <MdOutlineAccountBalanceWallet size={40} />,
 //     img: firstImage,
-//     subtitle: "A Eta Engenharia está preparada para assessorar o cliente em todas as etapas do processo de obtenção da Recuperação do ICMS das contas de energia.",
+//     subtitle: "A CTZ está preparada para assessorar o cliente em todas as etapas do processo de obtenção da Recuperação do ICMS das contas de energia.",
 //     icons_title: "A partir do ano 2000, as empresas comerciais e industriais passaram a utilizar o crédito do ICMS das faturas de energia elétrica nas seguintes situações:",
 //     icons_comment: "Restrições: Permitido somente às empresas que operam no Lucro Presumido e Lucro Real, uma vez que as empresas que operam no Simples Nacional não fazem aproveitamento do crédito do ICMS, conforme o artigo 57 da Resolução CGSN 140/2018 e o artigo 23 da Lei Complementar n° 123/2006.",
 //     steps: [
@@ -262,7 +250,7 @@ Fonte: ENEL – https://www.enel.com.br/pt-saopaulo/cliente-sobrevida.html`
     "descricao": "Como está a saúde da sua Cabine Primária?",
     icon: <FaRecycle size={40} />,
     img: secondImage,
-    subtitle: "A Eta Engenharia está preparada para projetar, especificar, customizar e implementar a melhor solução de RETROFIT DE CABINE.",
+    subtitle: "A CTZ está preparada para projetar, especificar, customizar e implementar a melhor solução de RETROFIT DE CABINE.",
     icons_title: "As normas das concessionárias de energia para a aprovação do fornecimento de energia elétrica em Média Tensão foram atualizadas três vezes nos últimos 10 anos",
     icons_comment: "Restrições: Permitido somente às empresas que operam no Lucro Presumido e Lucro Real, uma vez que as empresas que operam no Simples Nacional não fazem aproveitamento do crédito do ICMS, conforme o artigo 57 da Resolução CGSN 140/2018 e o artigo 23 da Lei Complementar n° 123/2006.",
     steps: [
@@ -710,3 +698,35 @@ export const infos = {
     "Segunda a Sexta das 9h às 18h",
   ],
 }
+
+/** Perguntas frequentes exibidas na Home. Revise as respostas com a diretoria. */
+export const faqGeral = [
+  {
+    question: "Quais serviços a CTZ executa?",
+    answer: "Instalações elétricas de média e baixa tensão, instalação e retrofit de cabines primárias, SPDA (para-raios), cabeamento estruturado, montagem de quadros e painéis de baixa tensão, montagens eletromecânicas, prevenção e combate a incêndio e contratos de manutenção.",
+  },
+  {
+    question: "Vocês fazem o projeto e também a execução?",
+    answer: "Sim. Atuamos do projeto à execução da obra e, depois, na manutenção preventiva e corretiva das instalações.",
+  },
+  {
+    question: "Atendem emergências?",
+    answer: "Sim. O atendimento emergencial funciona 24 horas por dia, 7 dias por semana. Fale pelo WhatsApp ou telefone (11) 94754-8869.",
+  },
+  {
+    question: "Qual a região de atendimento?",
+    answer: "Nossa sede fica na Zona Norte de São Paulo. Atendemos a capital, a Grande São Paulo e cidades do interior, como Campinas.",
+  },
+  {
+    question: "Que tipo de cliente a CTZ atende?",
+    answer: "Empresas e empreendimentos de médio e grande porte: edifícios comerciais e residenciais, indústrias e galpões, hospitais, escolas, shoppings, supermercados e agências bancárias.",
+  },
+  {
+    question: "A empresa é certificada?",
+    answer: "Sim. A CTZ foi uma das primeiras empresas de engenharia a receber a certificação ISO pela Fundação Vanzolini, e todos os serviços seguem as normas técnicas vigentes.",
+  },
+  {
+    question: "Como solicitar um orçamento?",
+    answer: "Pelo WhatsApp, e-mail ou formulário de contato. Para agilizar, informe o local da obra, o tipo de serviço e, se houver, envie o projeto ou fotos da instalação.",
+  },
+];

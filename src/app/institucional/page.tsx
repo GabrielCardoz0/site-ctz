@@ -1,56 +1,60 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { FaGlobeAmericas, FaLeaf, FaPuzzlePiece, FaCertificate } from "react-icons/fa";
-import { CtaBand, PageHeader } from "@/components/ui";
-import CTZLOCAL from "../../../public/CTZLOCAL.png";
+import { ContactStrip, PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Institucional", description: "Conheça a história, missão, visão e valores da CTZ, fundada em 1993." };
 
 const pilares = [
-  { icon: FaGlobeAmericas, title: "Missão", text: "Oferecer as melhores soluções em serviços de engenharia, contribuindo com a qualidade de vida e o bem-estar dos consumidores, através de uma gestão sustentável." },
-  { icon: FaPuzzlePiece, title: "Visão", text: "Buscar o melhor resultado por meio de equipes bem treinadas e motivadas a promover o melhor serviço, tornando a CTZ referência no mercado." },
-  { icon: FaLeaf, title: "Valores", text: "Transparência, Ética, Sustentabilidade, Excelência em Qualidade e Valorização dos Colaboradores." },
+  { title: "Missão", text: "Oferecer as melhores soluções em serviços de engenharia, contribuindo com a qualidade de vida e o bem-estar dos consumidores, através de uma gestão sustentável." },
+  { title: "Visão", text: "Buscar o melhor resultado por meio de equipes bem treinadas e motivadas a promover o melhor serviço, tornando a CTZ referência no mercado." },
+  { title: "Valores", text: "Transparência, ética, sustentabilidade, excelência em qualidade e valorização dos colaboradores." },
+];
+
+const diferenciais = [
+  "Equipe técnica qualificada e treinada",
+  "Relacionamento direto com a diretoria",
+  "Projetos customizados para cada operação",
+  "Atendimento às normas técnicas vigentes",
+  "Acompanhamento pré e pós-venda",
 ];
 
 export default function Institucional() {
   return (
     <>
-      <PageHeader title="Institucional" subtitle="Três décadas de engenharia elétrica com qualidade e seriedade." crumbs={[{ label: "Institucional" }]} />
+      <PageHeader title="A CTZ" subtitle="Engenharia elétrica com qualidade e seriedade desde 1993." crumbs={[{ label: "Institucional" }]} />
 
-      <section className="py-16">
-        <div className="container-x grid items-start gap-12 lg:grid-cols-2">
-          <Image src={CTZLOCAL} alt="Sede da CTZ" sizes="(min-width:1024px) 50vw, 100vw" className="h-[360px] w-full rounded-lg object-cover shadow-lg" />
-          <div className="space-y-5 leading-relaxed text-gray-700">
-            <p className="text-lg font-semibold text-brand">
-              Desde 1993, a CTZ se consolidou como uma empresa de alto padrão de qualidade e seriedade na execução de Instalações Elétricas, Prevenção e Combate a Incêndio, Montagens Eletromecânicas, Montagem de Quadros, Painéis de Baixa Tensão, Consultorias e Contratos de Manutenção.
+      <section className="py-14">
+        <div className="container-x grid gap-12 lg:grid-cols-[2fr_1fr]">
+          <div className="max-w-2xl space-y-5">
+            <p className="text-lg text-slate-800">
+              Desde sua fundação, em 1993, a CTZ se consolidou como uma empresa de alto padrão de qualidade e seriedade na execução de instalações elétricas, prevenção e combate a incêndio, montagens eletromecânicas, montagem de quadros e painéis de baixa tensão, consultorias e contratos de manutenção.
             </p>
             <p>
-              O nosso objetivo é a satisfação total de nossos clientes, e isso se dá pela prática das melhores técnicas de gestão de pessoas e processos do mercado, seja preparando e mantendo as equipes motivadas para a execução de projetos com excelência, seja na Gestão da Cadeia de Suprimentos e Serviços, estabelecendo parcerias que garantam o comprometimento com os resultados da CTZ e seus clientes.
+              Nosso objetivo é a satisfação total dos clientes. Para isso, aplicamos as melhores práticas de gestão de pessoas e processos: preparamos e mantemos equipes motivadas para executar projetos com excelência e estabelecemos parcerias na cadeia de suprimentos que garantem o comprometimento com os resultados.
             </p>
-            <p>Utilizamos os conhecimentos e as técnicas de Gerenciamento de Projetos para a busca constante dos melhores resultados e cumprimento de nossos prazos.</p>
-            <div className="flex items-start gap-3 rounded-lg border-l-4 border-accent bg-brand-50 p-4">
-              <FaCertificate className="mt-1 shrink-0 text-brand" size={22} />
-              <p className="text-sm font-semibold text-brand">Somos uma das primeiras empresas de Engenharia a receber certificação ISO, pela Fundação Vanzolini.</p>
-            </div>
+            <p>Utilizamos técnicas de gerenciamento de projetos para buscar os melhores resultados e cumprir os prazos acordados.</p>
+            <p>A CTZ foi uma das primeiras empresas de engenharia a receber a certificação ISO, pela Fundação Vanzolini.</p>
           </div>
+          <aside className="h-fit border-l-2 border-brand pl-6">
+            <h2 className="font-bold text-slate-900">Diferenciais</h2>
+            <ul className="mt-3 space-y-2 text-sm">
+              {diferenciais.map((d) => <li key={d}>{d}</li>)}
+            </ul>
+          </aside>
         </div>
       </section>
 
-      <section className="bg-brand-50 py-16">
-        <div className="container-x grid gap-6 md:grid-cols-3">
+      <section className="section bg-slate-50">
+        <div className="container-x grid gap-10 md:grid-cols-3">
           {pilares.map((p) => (
-            <div key={p.title} className="rounded-lg bg-white p-8 shadow-sm">
-              <p.icon size={32} className="text-accent-dark" />
-              <h2 className="mt-4 text-xl font-bold text-brand">{p.title}</h2>
-              <p className="mt-3 text-sm leading-relaxed text-gray-600">{p.text}</p>
+            <div key={p.title}>
+              <h2 className="text-lg font-bold text-slate-900">{p.title}</h2>
+              <p className="mt-2 text-slate-600">{p.text}</p>
             </div>
           ))}
         </div>
-        <div className="mt-10 text-center"><Link href="/servicos" className="btn-primary">Conheça nossos serviços</Link></div>
       </section>
 
-      <CtaBand />
+      <ContactStrip />
     </>
   );
 }
